@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* FAQ */
+
+.faq{
+    max-width:1000px;
+    margin:80px auto;
+    padding:20px;
+}
+
+.faq h2{
+    text-align:center;
+    font-size:48px;
+    margin-bottom:40px;
+}
+
+.faq-item{
+    margin-bottom:10px;
+}
+
+.faq-question{
+    width:100%;
+    background:#2d2d2d;
+    color:white;
+    border:none;
+    padding:25px;
+    font-size:24px;
+    text-align:left;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.faq-question:hover{
+    background:#444;
+}
+
+.faq-question span{
+    font-size:35px;
+}
+
+.faq-answer{
+    max-height:0;
+    overflow:hidden;
+    background:#2d2d2d;
+    margin-top:2px;
+    transition:max-height .4s ease;
+}
+
+.faq-answer p{
+    padding:25px;
+    font-size:20px;
+    line-height:1.7;
+}
+
+.faq-item.active .faq-answer{
+    max-height:300px;
+}
+
+.faq-item.active .faq-question span{
+    transform:rotate(45deg);
+}
+    </style>
+</head>
+<body>
+    <section class="faq">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            What is CineWave?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            <p>
+                CineWave is a streaming platform where you can watch movies,
+                TV shows, documentaries and more anytime, anywhere.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            How much does CineWave cost?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            <p>
+                Plans start from €4.99/month and include unlimited streaming.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Where can I watch?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            <p>
+                You can watch on Smart TVs, phones, tablets, laptops,
+                and any modern web browser.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            How do I cancel?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            <p>
+                You can cancel your subscription anytime from your account settings.
+            </p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <button class="faq-question">
+            Is CineWave suitable for kids?
+            <span>+</span>
+        </button>
+        <div class="faq-answer">
+            <p>
+                Yes. CineWave includes family-friendly content and parental controls.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<script>
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+
+    const btn = item.querySelector(".faq-question");
+
+    btn.addEventListener("click", () => {
+
+        item.classList.toggle("active");
+
+    });
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWave</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:100;
+    background:rgba(0,0,0,0.92);
+}
+
+.logo{
+    color:red;
+    font-size:38px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:red;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.signin,
+.signup{
+    padding:10px 22px;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signin{
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.signup{
+    background:red;
+    color:white;
+}
+
+.signin:hover{
+    background:white;
+    color:black;
+}
+
+.signup:hover{
+    background:darkred;
+}
+
+/* USER INFO */
+
+.user-info{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.balance-btn{
+    background:#111;
+    border:2px solid #00ff66;
+    color:#00ff66;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.balance-btn:hover{
+    background:#00ff66;
+    color:black;
+}
+
+.logout-btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    background:red;
+}
+
+/* HERO */
+
+.hero{
+    width:100%;
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.content h1{
+    font-size:75px;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.content p{
+    font-size:22px;
+    color:#ddd;
+    margin-bottom:35px;
+}
+
+.content button{
+    padding:16px 40px;
+    font-size:19px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.content button:hover{
+    background:darkred;
+    transform:translateY(-3px);
+}
+
+/* AUTH */
+
+.auth-page{
+    width:100%;
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-box{
+    width:350px;
+    padding:40px;
+    background:rgba(0,0,0,0.92);
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,0,0,0.3);
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.auth-box h2{
+    text-align:center;
+    color:red;
+    font-size:35px;
+}
+
+.auth-box input{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#1b1b1b;
+    color:white;
+    font-size:16px;
+}
+
+.auth-box button{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.auth-box button:hover{
+    background:darkred;
+}
+
+#switchText{
+    text-align:center;
+}
+
+#switchText span{
+    color:red;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* MOVIES */
+
+.movies{
+    padding:100px 50px 60px;
+    background:#111;
+}
+
+.movies h2{
+    margin-bottom:30px;
+    font-size:42px;
+    text-align:center;
+}
+
+.movies-slider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    width:100%;
+}
+
+.movie-list{
+    display:flex;
+    gap:25px;
+    overflow:hidden;
+    scroll-behavior:smooth;
+    width:1400px; /* shfaq rreth 5 filma */
+    padding:10px;
+}
+
+.movie-card{
+    min-width:260px;
+    width:260px;
+    flex-shrink:0;
+
+    background:#1b1b1b;
+    border-radius:12px;
+    overflow:hidden;
+    transition:0.4s;
+    cursor:pointer;
+    position:relative;
+}
+
+.movie-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 30px rgba(255,0,0,0.3);
+}
+
+.movie-card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+}
+
+.views{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:rgba(0,0,0,0.75);
+    color:#fff;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.movie-info{
+    padding:15px;
+}
+
+.movie-info h3{
+    margin-bottom:8px;
+}
+
+.movie-info p{
+    color:#ccc;
+}
+
+.arrow{
+    background:red;
+    color:white;
+    border:none;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:28px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.arrow:hover{
+    background:darkred;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.96);
+    z-index:999;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    width:420px;
+    background:#101010;
+    padding:40px 30px;
+    border-radius:18px;
+    text-align:center;
+    position:relative;
+    border:1px solid #333;
+}
+
+.close{
+    position:absolute;
+    top:12px;
+    right:20px;
+    font-size:35px;
+    cursor:pointer;
+}
+
+#modalBalance{
+    color:#00ff66;
+    font-size:50px;
+    margin:20px 0;
+}
+
+.gift-section{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:10px;
+    margin-top:25px;
+}
+
+.gift-section input{
+    width:100%;
+    padding:14px;
+    margin:15px 0;
+    border:none;
+    border-radius:8px;
+    background:#111;
+    color:white;
+}
+
+.modal-content button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:red;
+    color:white;
+    margin-top:12px;
+    transition:0.3s;
+}
+
+.modal-content button:hover{
+    background:darkred;
+}
+
+/* RESPONSIVE */
+
+
+
+.movies-slider{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.movie-list{
+    display:flex;
+    gap:25px;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+    width:90%;
+    padding:10px;
+}
+
+.arrow{
+    background:red;
+    color:white;
+    border:none;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:24px;
+    font-weight:bold;
+    z-index:10;
+    transition:0.3s;
+}
+
+.arrow:hover{
+    background:darkred;
+}
+
+
+
+
+.pricing{
+    padding:120px 40px;
+    background:linear-gradient(to bottom,#111,#000);
+    text-align:center;
+}
+
+.pricing h2{
+    font-size:55px;
+    margin-bottom:70px;
+    color:white;
+}
+
+.plans{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.plan{
+    width:420px;
+    min-height:550px;
+    background:#171717;
+    border:2px solid #222;
+    border-radius:25px;
+    padding:40px 30px;
+    position:relative;
+    overflow:hidden;
+    transition:0.4s;
+    cursor:pointer;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.plan::before{
+    content:"";
+    position:absolute;
+    top:-100%;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        transparent,
+        rgba(255,0,0,0.15),
+        transparent
+    );
+    transition:.7s;
+}
+
+.plan:hover::before{
+    top:100%;
+}
+
+.plan:hover{
+    transform:translateY(-15px) scale(1.04);
+    border-color:red;
+    box-shadow:0 20px 50px rgba(255,0,0,.35);
+}
+
+.plan h3{
+    font-size:34px;
+    margin-bottom:15px;
+}
+
+.plan-price{
+    font-size:65px;
+    font-weight:bold;
+    color:red;
+    margin:25px 0;
+}
+
+.plan-price span{
+    font-size:20px;
+    color:#aaa;
+}
+
+.plan ul{
+    list-style:none;
+    text-align:left;
+    margin-top:20px;
+}
+
+.plan ul li{
+    margin:18px 0;
+    color:#ddd;
+    font-size:17px;
+}
+
+.plan ul li::before{
+    content:"✓";
+    color:#00ff66;
+    margin-right:10px;
+    font-weight:bold;
+}
+
+.plan button{
+    margin-top:35px;
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:12px;
+    background:red;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.plan button:hover{
+    background:#ff2020;
+    transform:scale(1.05);
+}
+
+.plan button:active{
+    transform:scale(.95);
+}
+
+/* STANDARD PLAN */
+
+.popular{
+    transform:scale(1.08);
+    border:2px solid red;
+    box-shadow:0 15px 40px rgba(255,0,0,.25);
+}
+
+.popular:hover{
+    transform:scale(1.12) translateY(-15px);
+}
+
+.popular-badge{
+    position:absolute;
+    top:18px;
+    right:-40px;
+    background:red;
+    color:white;
+    font-weight:bold;
+    padding:10px 50px;
+    transform:rotate(45deg);
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+/*Footer*/
+.footer{
+    background:#0a0a0a;
+    margin-top:80px;
+    border-top:1px solid #222;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+    padding:50px;
+}
+
+.footer-box h2{
+    color:red;
+    margin-bottom:15px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+.footer-box a{
+    display:block;
+    color:#aaa;
+    text-decoration:none;
+    margin-bottom:10px;
+    transition:.3s;
+}
+
+.footer-box a:hover{
+    color:red;
+    transform:translateX(5px);
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #222;
+    color:#777;
+}
+
+
+/* =========================
+   GLOBAL RESPONSIVE
+========================= */
+
+/* Desktop Large */
+.container,
+.movies,
+.pricing,
+.footer-container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* Reasons Grid Desktop */
+.reasons-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:1024px){
+
+    nav{
+        padding:15px 25px;
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    nav ul{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .content h1{
+        font-size:55px;
+    }
+
+    .content p{
+        font-size:18px;
+    }
+
+    .movie-list{
+        width:100%;
+    }
+
+    .plan{
+        width:90%;
+        max-width:450px;
+    }
+
+    .popular{
+        transform:none;
+    }
+
+    .plans{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .footer-container{
+        padding:40px 25px;
+    }
+
+    .reasons-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    /* NAVBAR */
+
+    nav{
+        position:relative;
+        padding:15px;
+        flex-direction:column;
+        align-items:center;
+        gap:15px;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    nav ul{
+        width:100%;
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:12px;
+        padding:0;
+    }
+
+    nav ul li{
+        list-style:none;
+    }
+
+    nav ul li a{
+        font-size:15px;
+    }
+
+    .buttons{
+        width:100%;
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:10px;
+    }
+
+    .user-info{
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:10px;
+    }
+
+    .signin,
+    .signup,
+    .balance-btn,
+    .logout-btn{
+        width:180px;
+    }
+
+    /* HERO */
+
+    .hero{
+        height:auto;
+        min-height:100vh;
+        padding:60px 20px;
+    }
+
+    .content h1{
+        font-size:38px;
+    }
+
+    .content p{
+        font-size:16px;
+    }
+
+    .content button{
+        width:100%;
+        max-width:280px;
+    }
+
+    /* MOVIES */
+
+    .movies{
+        padding:60px 15px;
+    }
+
+    .movies h2{
+        font-size:30px;
+    }
+
+    .movie-list{
+        gap:15px;
+    }
+
+    .movie-card{
+        min-width:220px;
+        width:220px;
+    }
+
+    .movie-card img{
+        height:320px;
+    }
+
+    .arrow{
+        width:40px;
+        height:40px;
+        font-size:20px;
+    }
+
+    /* AUTH */
+
+    .auth-box{
+        width:95%;
+        padding:25px;
+    }
+
+    /* MODAL */
+
+    .modal-content{
+        width:95%;
+    }
+
+    /* PRICING */
+
+    .pricing{
+        padding:70px 20px;
+    }
+
+    .pricing h2{
+        font-size:35px;
+    }
+
+    .plan{
+        width:100%;
+        min-height:auto;
+    }
+
+    .plan-price{
+        font-size:45px;
+    }
+
+    /* FOOTER */
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:30px 20px;
+    }
+
+    /* REASONS */
+
+    .reasons-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* =========================
+   SMALL PHONES
+========================= */
+
+@media (max-width:480px){
+
+    .logo{
+        font-size:26px;
+    }
+
+    .content h1{
+        font-size:30px;
+    }
+
+    .movies h2,
+    .pricing h2{
+        font-size:26px;
+    }
+
+    .movie-card{
+        min-width:190px;
+        width:190px;
+    }
+
+    .movie-card img{
+        height:280px;
+    }
+
+    .plan h3{
+        font-size:28px;
+    }
+
+    .plan-price{
+        font-size:38px;
+    }
+
+    .auth-box h2{
+        font-size:28px;
+    }
+
+    .signin,
+    .signup,
+    .balance-btn,
+    .logout-btn{
+        width:100%;
+        max-width:220px;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">CineWave</div>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Trending</a></li>
+    </ul>
+
+    <div class="buttons" id="navButtons"></div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+
+    <div class="content">
+        <h1>Unlimited Movies,<br>TV Shows & More</h1>
+
+        <p>
+            Watch the latest movies and exclusive series anytime, anywhere.
+        </p>
+
+        <button onclick="startWatching()">
+            Start Watching
+        </button>
+    </div>
+
+</section>
+
+<!-- AUTH -->
+
+<div class="auth-page" id="authPage">
+
+    <div class="auth-box">
+
+        <h2 id="authTitle">Sign In</h2>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="email" id="email"
+        placeholder="Email">
+
+        <input type="password"
+        id="password"
+        placeholder="Password">
+
+        <button id="authButton">
+            Sign In
+        </button>
+
+        <p id="switchText">
+            Don't have an account?
+            <span onclick="switchMode()">
+                Sign Up
+            </span>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- MOVIES -->
+
+<section class="movies">
+
+<h2>🔥 Top 10 Most Viewed</h2>
+
+<div class="movies-slider">
+
+<button class="arrow" onclick="scrollMovies(-1)">
+❮
+</button>
+
+<div class="movie-list" id="movieList">
+
+<!-- 1 -->
+<div class="movie-card" onclick="openMovie('Office Romance','Office Romance follows two colleagues whose professional relationship slowly turns into a heartfelt romance filled with surprises and emotional moments.','https://streamimdb.ru/embed/movie/tt33397980')">
+<img src="OFFICE-ROMANCE-IMAGE.jpg"></a>
+<div class="views">1</div>
+<div class="movie-info">
+<h3>Office Romance</h3>
+<p>Romance • Comedy</p>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="movie-card" onclick="openMovie('Marked Woman','Marked Woman tells the story of a strong woman fighting against corruption and danger while protecting the people she loves.','https://streamimdb.ru/embed/movie/tt32129938')">
+<img src="MARKED-WOMAN-IMAGE.jpg">
+<div class="views">2</div>
+<div class="movie-info">
+<h3>Marked Woman</h3>
+<p>Drama • Crime</p>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="movie-card" onclick="openMovie('Berlin and the Lady with Ermine','A captivating story of mystery, history and unexpected encounters that change the lives of everyone involved.','https://streamimdb.ru/embed/tv/tt42178219')">
+<img src="BERLIN-LADY-ERMINE.jpg">
+<div class="views">3</div>
+<div class="movie-info">
+<h3>Berlin and the Lady with Ermine</h3>
+<p>Drama • Mystery</p>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="movie-card" onclick="openMovie('Young Sheldon','The story of young genius Sheldon Cooper growing up in Texas while trying to fit into everyday family life.','https://streamimdb.ru/embed/tv/tt6226232')">
+<img src="YOUNG-SHELDON.jpg">
+<div class="views">4</div>
+<div class="movie-info">
+<h3>Young Sheldon</h3>
+<p>Comedy • Family</p>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="movie-card" onclick="openMovie('Michael Jackson: The Verdict','A documentary-style production exploring events, controversies and discussions surrounding Michael Jackson.','https://streamimdb.ru/embed/movie/tt11378946')">
+<img src="MICHAEL-JACKSON.jpg">
+<div class="views">5</div>
+<div class="movie-info">
+<h3>Michael Jackson: The Verdict</h3>
+<p>Documentary</p>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="movie-card" onclick="openMovie('The Vampire Diaries','Supernatural drama filled with vampires, romance and dangerous secrets in the town of Mystic Falls.','https://streamimdb.ru/embed/tv/tt1405406')">
+<img src="VAMPIRE-DIARIES.jpg">
+<div class="views">6</div>
+<div class="movie-info">
+<h3>The Vampire Diaries</h3>
+<p>Fantasy • Drama</p>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="movie-card" onclick="openMovie('Apex','A dangerous mission pushes a group of fighters to their limits in a battle where survival is everything.','https://streamimdb.ru/embed/movie/tt16431404')">
+<img src="APEX.jpg">
+<div class="views">7</div>
+<div class="movie-info">
+<h3>Apex</h3>
+<p>Action • Thriller</p>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="movie-card" onclick="openMovie('Thank You, Next','After heartbreak, a young woman begins a new chapter while discovering herself and what truly matters.','https://streamimdb.ru/embed/tv/tt28267514')">
+<img src="THANK-YOU-NEXT.jpg">
+<div class="views">8</div>
+<div class="movie-info">
+<h3>Thank You, Next</h3>
+<p>Romance • Drama</p>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="movie-card" onclick="openMovie('War Machine','A military leader faces political pressure and impossible decisions during a critical mission.','https://streamimdb.ru/embed/movie/tt15940132')">
+<img src="WAR-MACHINE.jpg">
+<div class="views">9</div>
+<div class="movie-info">
+<h3>War Machine</h3>
+<p>War • Drama</p>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="movie-card" onclick="openMovie('Ladies First','An inspiring story about determination, ambition and breaking barriers against all odds.','https://streamimdb.ru/embed/movie/tt34611082')">
+<img src="LADIES-FIRST.jpg">
+<div class="views">10</div>
+<div class="movie-info">
+<h3>Ladies First</h3>
+<p>Drama</p>
+</div>
+</div>
+
+</div>
+
+<button class="arrow" onclick="scrollMovies(1)">
+❯
+</button>
+
+</div>
+
+</section>
+<!-- REASONS -->
+
+<div class="container" style="max-width: 1400px; margin: 60px auto; padding: 0 20px;">
+  
+  <h2 style="text-align: center; font-size: 2.3rem; margin-bottom: 50px; color: white;">More Reasons to Join</h2>
+
+  <div class="reasons-grid">
+
+    <!-- Card 1 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <rect x="8" y="13" width="56" height="39" rx="4" fill="#E50914"/>
+        <circle cx="36" cy="53" r="3.5" fill="#fff"/>
+        <path d="M18 62 H54" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Enjoy on your TV</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, and more.</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <circle cx="36" cy="36" r="34" fill="#E50914"/>
+        <circle cx="36" cy="36" r="27" fill="#1f1f1f"/>
+        <path d="M28 28 L36 48 L44 28 Z" fill="#fff"/>
+        <path d="M24 55 H48" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Download your shows to watch offline</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Save your favorites easily and always have something to watch.</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <rect x="10" y="18" width="52" height="33" rx="6" fill="#E50914"/>
+        <circle cx="22" cy="34" r="5" fill="#fff"/>
+        <circle cx="36" cy="34" r="5" fill="#fff"/>
+        <circle cx="50" cy="34" r="5" fill="#fff"/>
+        <rect x="15" y="50" width="42" height="6" rx="2" fill="#fff"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Watch everywhere</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <rect x="12" y="14" width="48" height="44" rx="8" fill="#E50914"/>
+        <circle cx="25" cy="32" r="6" fill="#fff"/>
+        <circle cx="47" cy="32" r="6" fill="#fff"/>
+        <path d="M23 47 Q36 56 49 47" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Create profiles for kids</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Send kids on adventures with their favorite characters in a space made just for them.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="accountModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<h2>💰 My Account</h2>
+
+<h3 id="modalUsername"></h3>
+
+<h1 id="modalBalance">0.00 €</h1>
+
+<p>Your current balance</p>
+
+<button onclick="payWithCard()">
+💳 Add Balance
+</button>
+
+<div class="gift-section">
+
+<h3>🎁 Gift Code</h3>
+
+<input
+type="text"
+id="giftCodeInput"
+placeholder="Enter Gift Code"
+maxlength="12">
+
+<button onclick="redeemGiftCode()">
+Redeem Code
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="modal" id="movieModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeMovie()">×</span>
+
+<h2 id="movieTitle"></h2>
+
+<p id="movieDescription"
+style="margin:20px 0;line-height:1.7;"></p>
+
+<a id="watchMovieBtn"
+href="#"
+target="_blank">
+
+<button>
+▶ Watch Now
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<section class="pricing">
+
+    <h2>Choose The Perfect Plan For You</h2>
+
+    <div class="plans">
+
+        <!-- BASIC -->
+
+        <div class="plan">
+
+            <h3>Basic</h3>
+
+            <div class="plan-price">
+                €4.99
+                <span>/month</span>
+            </div>
+
+            <p class="plan-description">
+                Perfect for casual viewers who want affordable access
+                to a growing collection of movies and TV shows.
+            </p>
+
+            <ul>
+                <li>Unlimited Movie Access</li>
+                <li>Watch on 1 Device</li>
+                <li>HD Streaming Quality</li>
+                <li>Weekly New Releases</li>
+                <li>Access to Popular Categories</li>
+                <li>Secure Account Protection</li>
+                <li>Watch Anywhere, Anytime</li>
+            </ul>
+
+            <button onclick="buyPlan('basic',4.99)">
+                Get Basic
+            </button>
+
+        </div>
+
+        <!-- STANDARD -->
+
+        <div class="plan popular">
+
+            <div class="popular-badge">
+        ...MOST POPULAR
+            </div>
+
+            <h3>Standard</h3>
+
+            <div class="plan-price">
+                €9.99
+                <span>/month</span>
+            </div>
+
+            <p class="plan-description">
+                The best choice for most users. Enjoy unlimited
+                entertainment with better quality, more devices,
+                and access to exclusive content.
+            </p>
+
+            <ul>
+                <li>Everything in Basic</li>
+                <li>Unlimited Movies & Series</li>
+                <li>Watch on 2 Devices</li>
+                <li>Full HD Streaming</li>
+                <li>Exclusive Premium Content</li>
+                <li>Priority New Releases</li>
+                <li>Faster Streaming Servers</li>
+                <li>No Viewing Restrictions</li>
+                <li>Priority Customer Support</li>
+            </ul>
+
+            <button onclick="buyPlan('standard',9.99)">
+                Get Standard
+            </button>
+
+        </div>
+
+        <!-- PREMIUM -->
+
+        <div class="plan">
+
+            <h3>Premium</h3>
+
+            <div class="plan-price">
+                €14.99
+                <span>/month</span>
+            </div>
+
+            <p class="plan-description">
+                The ultimate CineWave experience. Unlock every feature,
+                enjoy the highest quality available and stream without limits.
+            </p>
+
+            <ul>
+                <li>Everything in Standard</li>
+                <li>Unlimited Movies & Series</li>
+                <li>4K Ultra HD Quality</li>
+                <li>Watch on 5 Devices</li>
+                <li>VIP Exclusive Content</li>
+                <li>Early Access to New Movies</li>
+                <li>Premium Streaming Servers</li>
+                <li>Ad-Free Experience</li>
+                <li>Offline Downloads</li>
+                <li>VIP Customer Support</li>
+                <li>Future Premium Features Included</li>
+            </ul>
+
+            <button onclick="buyPlan('premium',14.99)">
+                Get Premium
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>CineWave</h2>
+            <p>
+                Unlimited Movies, TV Shows & More.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Navigation</h3>
+
+            <a href="burak.html">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="#">Series</a>
+            <a href="#">Trending</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Categories</h3>
+
+            <a href="#">Action</a>
+            <a href="#">Comedy</a>
+            <a href="#">Horror</a>
+            <a href="#">Drama</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Languages</h3>
+
+            <a href="#">🇦🇱 Shqip</a>
+            <a href="#">🇬🇧 English</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CineWave - All Rights Reserved
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================
+   STORAGE
+========================= */
+
+let currentUser = null;
+
+const usersKey = "cinewave_users";
+
+let users =
+JSON.parse(localStorage.getItem(usersKey)) || [];
+
+/* =========================
+   GIFT CODES
+========================= */
+
+const validGiftCodes = {
+
+    "CINE100":10,
+    "WELCOME50":5,
+    "BURAK2026":25,
+    "FREEMOVIE":8,
+    "VIP2026":50
+
+};
+
+/* =========================
+   LOAD USER
+========================= */
+
+function loadUser(){
+
+    const savedUser =
+    localStorage.getItem("cinewave_current_user");
+
+    if(savedUser){
+
+        currentUser = JSON.parse(savedUser);
+
+        if(currentUser.balance === undefined){
+            currentUser.balance = 0;
+        }
+
+        if(!currentUser.usedCodes){
+            currentUser.usedCodes = [];
+        }
+    }
+}
+
+/* =========================
+   SAVE USERS
+========================= */
+
+function saveUsers(){
+
+    localStorage.setItem(
+        usersKey,
+        JSON.stringify(users)
+    );
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+function updateNavbar(){
+
+    const navButtons =
+    document.getElementById("navButtons");
+
+    if(currentUser){
+
+        navButtons.innerHTML = `
+
+        <div class="user-info">
+
+        <span>
+        Welcome,
+        <strong>${currentUser.username}</strong>
+        </span>
+
+        <button class="balance-btn"
+        onclick="showAccountModal()">
+
+        💰 ${currentUser.balance.toFixed(2)} €
+
+        </button>
+
+        <button class="logout-btn"
+        onclick="logout()">
+
+        Logout
+
+        </button>
+
+        </div>
+        `;
+
+    }else{
+
+        navButtons.innerHTML = `
+
+        <button class="signin"
+        onclick="showAuth(true)">
+        Sign In
+        </button>
+
+        <button class="signup"
+        onclick="showAuth(false)">
+        Sign Up
+        </button>
+
+        `;
+    }
+}
+
+/* =========================
+   AUTH
+========================= */
+
+let isSignInMode = true;
+
+function showAuth(signIn){
+
+    isSignInMode = signIn;
+
+    document.getElementById("hero")
+    .style.display = "none";
+
+    document.getElementById("authPage")
+    .style.display = "flex";
+
+    document.getElementById("authTitle")
+    .textContent =
+    signIn ? "Sign In" : "Sign Up";
+
+    document.getElementById("authButton")
+    .textContent =
+    signIn ? "Sign In" : "Create Account";
+
+    document.getElementById("switchText")
+    .innerHTML = signIn
+
+    ? `Don't have an account?
+       <span onclick="switchMode()">
+       Sign Up
+       </span>`
+
+    : `Already have an account?
+       <span onclick="switchMode()">
+       Sign In
+       </span>`;
+}
+
+function switchMode(){
+
+    showAuth(!isSignInMode);
+}
+
+/* =========================
+   LOGIN / REGISTER
+========================= */
+
+document
+.getElementById("authButton")
+.addEventListener("click", function(){
+
+    const username =
+    document.getElementById("username")
+    .value.trim();
+
+    const email =
+    document.getElementById("email")
+    .value.trim();
+
+    const password =
+    document.getElementById("password")
+    .value.trim();
+
+    if(!username || !password){
+
+        alert("Fill all fields!");
+        return;
+    }
+
+    if(isSignInMode){
+
+        const user = users.find(u =>
+
+            (
+                u.username.toLowerCase()
+                === username.toLowerCase()
+
+                ||
+
+                u.email.toLowerCase()
+                === username.toLowerCase()
+            )
+
+            &&
+
+            u.password === password
+        );
+
+        if(user){
+
+            currentUser = user;
+
+            localStorage.setItem(
+                "cinewave_current_user",
+                JSON.stringify(user)
+            );
+
+            updateNavbar();
+
+            document.getElementById("authPage")
+            .style.display = "none";
+
+            document.getElementById("hero")
+            .style.display = "flex";
+
+            alert("Welcome back!");
+
+        }else{
+
+            alert("Wrong credentials!");
+        }
+
+    }else{
+
+        if(!email){
+
+            alert("Email required!");
+            return;
+        }
+
+        const exists = users.some(u =>
+
+            u.username.toLowerCase()
+            === username.toLowerCase()
+
+            ||
+
+            u.email.toLowerCase()
+            === email.toLowerCase()
+        );
+
+        if(exists){
+
+            alert("User already exists!");
+            return;
+        }
+
+        const newUser = {
+
+            username:username,
+            email:email,
+            password:password,
+            balance:0,
+            usedCodes:[]
+
+        };
+
+        users.push(newUser);
+
+        saveUsers();
+
+        currentUser = newUser;
+
+        localStorage.setItem(
+            "cinewave_current_user",
+            JSON.stringify(newUser)
+        );
+
+        updateNavbar();
+
+        document.getElementById("authPage")
+        .style.display = "none";
+
+        document.getElementById("hero")
+        .style.display = "flex";
+
+        alert("Account created!");
+    }
+
+});
+
+/* =========================
+   START WATCHING
+========================= */
+
+function startWatching(){
+
+    if(currentUser){
+
+        alert(
+            "Enjoy your movie 🎬"
+        );
+
+    }else{
+
+        alert(
+            "Please Sign In first!"
+        );
+    }
+}
+
+/* =========================
+   MODAL
+========================= */
+
+function showAccountModal(){
+
+    if(!currentUser) return;
+
+    document.getElementById("modalUsername")
+    .textContent = currentUser.username;
+
+    document.getElementById("modalBalance")
+    .textContent =
+    currentUser.balance.toFixed(2) + " €";
+
+    document.getElementById("accountModal")
+    .style.display = "flex";
+}
+
+function closeModal(){
+
+    document.getElementById("accountModal")
+    .style.display = "none";
+}
+
+/* =========================
+   GIFT CODE
+========================= */
+
+function redeemGiftCode(){
+
+    const code =
+    document.getElementById("giftCodeInput")
+    .value
+    .trim()
+    .toUpperCase();
+
+    if(!code){
+
+        alert("Enter code!");
+        return;
+    }
+
+    if(currentUser.usedCodes.includes(code)){
+
+        alert("Code already used!");
+        return;
+    }
+
+    if(validGiftCodes[code]){
+
+        const amount =
+        validGiftCodes[code];
+
+        currentUser.balance += amount;
+
+        currentUser.usedCodes.push(code);
+
+        const index =
+        users.findIndex(
+            u => u.username === currentUser.username
+        );
+
+        users[index] = currentUser;
+
+        saveUsers();
+
+        localStorage.setItem(
+            "cinewave_current_user",
+            JSON.stringify(currentUser)
+        );
+
+        document.getElementById("giftCodeInput")
+        .value = "";
+
+        updateNavbar();
+
+        showAccountModal();
+
+        alert(
+            "Success! +" + amount + " €"
+        );
+
+    }else{
+
+        alert("Invalid gift code!");
+    }
+}
+
+/* =========================
+   PAYMENT
+========================= */
+
+function payWithCard(){
+
+    let amount = prompt(
+        "How much money?",
+        "10"
+    );
+
+    amount = parseFloat(amount);
+
+    if(isNaN(amount) || amount <= 0){
+
+        alert("Invalid amount!");
+        return;
+    }
+
+    currentUser.balance += amount;
+
+    const index =
+    users.findIndex(
+        u => u.username === currentUser.username
+    );
+
+    users[index] = currentUser;
+
+    saveUsers();
+
+    localStorage.setItem(
+        "cinewave_current_user",
+        JSON.stringify(currentUser)
+    );
+
+    updateNavbar();
+
+    showAccountModal();
+
+    alert(
+        "Balance added successfully!"
+    );
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+    const confirmLogout =
+    confirm("Logout?");
+
+    if(confirmLogout){
+
+        currentUser = null;
+
+        localStorage.removeItem(
+            "cinewave_current_user"
+        );
+
+        updateNavbar();
+
+        closeModal();
+    }
+}
+
+/* =========================
+   INIT
+========================= */
+
+loadUser();
+updateNavbar();
+
+
+
+function startWatching(){
+
+    if(!currentUser){
+
+        alert("Please Sign In first!");
+        return;
+    }
+
+    const moviePrice = 5;
+
+    if(currentUser.balance < moviePrice){
+
+        alert(
+        "You need 5€ balance to watch this movie."
+        );
+
+        return;
+    }
+
+    currentUser.balance -= moviePrice;
+
+    const index =
+    users.findIndex(
+        u => u.username === currentUser.username
+    );
+
+    users[index] = currentUser;
+
+    saveUsers();
+
+    localStorage.setItem(
+        "cinewave_current_user",
+        JSON.stringify(currentUser)
+    );
+
+    updateNavbar();
+
+    alert(
+        "Payment successful! Enjoy your movie 🎬"
+    );
+
+    // Këtu hapet filmi
+    window.location.href = "movie.html";
+}
+
+
+function openMovie(title, description, link){
+
+document.getElementById("movieTitle").innerText = title;
+
+document.getElementById("movieDescription").innerText = description;
+
+document.getElementById("watchMovieBtn").href = link;
+
+document.getElementById("movieModal").style.display = "flex";
+
+}
+
+function closeMovie(){
+
+document.getElementById("movieModal").style.display = "none";
+
+}
+
+function scrollMovies(direction){
+
+    const container =
+    document.getElementById("movieList");
+
+    const scrollAmount = 300;
+
+    container.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
+    });
+
+}
+
+function buyPlan(plan, price){
+
+if(!currentUser){
+
+alert("Please Sign In first!");
+return;
+
+}
+
+if(currentUser.balance < price){
+
+alert("Not enough balance!");
+return;
+
+}
+
+currentUser.balance -= price;
+
+currentUser.plan = plan;
+
+const index =
+users.findIndex(
+u => u.username === currentUser.username
+);
+
+users[index] = currentUser;
+
+saveUsers();
+
+localStorage.setItem(
+"cinewave_current_user",
+JSON.stringify(currentUser)
+);
+
+updateNavbar();
+
+alert(
+"Plan activated: " +
+plan.toUpperCase()
+);
+
+}
+
+function openMovie(title, description, link){
+
+if(!currentUser){
+
+alert("Please Sign In first!");
+return;
+
+}
+
+if(currentUser.plan === "free"){
+
+alert(
+"You need a subscription plan to watch movies."
+);
+
+return;
+
+}
+
+document.getElementById("movieTitle").innerText = title;
+
+document.getElementById("movieDescription").innerText = description;
+
+document.getElementById("watchMovieBtn").href = link;
+
+document.getElementById("movieModal").style.display = "flex";
+
+}
+
+</script>
+
+</body>
+</html>

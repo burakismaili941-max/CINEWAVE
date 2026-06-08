@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWave Movies</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:100;
+    background:rgba(0,0,0,0.92);
+}
+
+.logo{
+    color:red;
+    font-size:38px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:red;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.signin,
+.signup{
+    padding:10px 22px;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signin{
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.signup{
+    background:red;
+    color:white;
+}
+
+.signin:hover{
+    background:white;
+    color:black;
+}
+
+.signup:hover{
+    background:darkred;
+}
+
+/* USER INFO */
+
+.user-info{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.balance-btn{
+    background:#111;
+    border:2px solid #00ff66;
+    color:#00ff66;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.balance-btn:hover{
+    background:#00ff66;
+    color:black;
+}
+
+.logout-btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.logout-btn:hover{
+    background:red;
+}
+
+/* HERO */
+
+.hero{
+    width:100%;
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.content h1{
+    font-size:75px;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.content p{
+    font-size:22px;
+    color:#ddd;
+    margin-bottom:35px;
+}
+
+.content button{
+    padding:16px 40px;
+    font-size:19px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.content button:hover{
+    background:darkred;
+    transform:translateY(-3px);
+}
+
+/* AUTH */
+
+.auth-page{
+    width:100%;
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-box{
+    width:350px;
+    padding:40px;
+    background:rgba(0,0,0,0.92);
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,0,0,0.3);
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.auth-box h2{
+    text-align:center;
+    color:red;
+    font-size:35px;
+}
+
+.auth-box input{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:#1b1b1b;
+    color:white;
+    font-size:16px;
+}
+
+.auth-box button{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.auth-box button:hover{
+    background:darkred;
+}
+
+#switchText{
+    text-align:center;
+}
+
+#switchText span{
+    color:red;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* MOVIES */
+.movies{
+    padding:30px;
+}
+
+.movie-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+    gap:20px;
+}
+
+.movie-card{
+    background:#1a1a1a;
+    border-radius:15px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.movie-card:hover{
+    transform:translateY(-8px);
+}
+
+.movie-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.movie-info{
+    padding:10px;
+}
+
+.movie-info h3{
+    font-size:16px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.96);
+    z-index:999;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    width:420px;
+    background:#101010;
+    padding:40px 30px;
+    border-radius:18px;
+    text-align:center;
+    position:relative;
+    border:1px solid #333;
+}
+
+.close{
+    position:absolute;
+    top:12px;
+    right:20px;
+    font-size:35px;
+    cursor:pointer;
+}
+
+#modalBalance{
+    color:#00ff66;
+    font-size:50px;
+    margin:20px 0;
+}
+
+.gift-section{
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:10px;
+    margin-top:25px;
+}
+
+.gift-section input{
+    width:100%;
+    padding:14px;
+    margin:15px 0;
+    border:none;
+    border-radius:8px;
+    background:#111;
+    color:white;
+}
+
+.modal-content button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:red;
+    color:white;
+    margin-top:12px;
+    transition:0.3s;
+}
+
+.modal-content button:hover{
+    background:darkred;
+}
+
+
+/* FOOTER */
+
+.footer{
+    background:#0a0a0a;
+    margin-top:80px;
+    border-top:1px solid #222;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+    padding:50px;
+}
+
+.footer-box h2{
+    color:red;
+    margin-bottom:15px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+.footer-box a{
+    display:block;
+    color:#aaa;
+    text-decoration:none;
+    margin-bottom:10px;
+    transition:.3s;
+}
+
+.footer-box a:hover{
+    color:red;
+    transform:translateX(5px);
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:20px;
+    border-top:1px solid #222;
+    color:#777;
+}
+
+
+
+.filter-buttons{
+    text-align:center;
+    margin:20px;
+}
+
+.filter-buttons button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#e50914;
+    color:white;
+    font-size:16px;
+}
+
+.filter-buttons button:hover{
+    background:#b20710;
+}
+
+#searchInput{
+    width: 350px;
+    max-width: 90%;
+    padding: 12px 15px;
+    margin: 20px auto;
+    display: block;
+    border: none;
+    outline: none;
+    border-radius: 30px;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+
+#searchInput::placeholder{
+    color: #aaa;
+}
+
+#searchInput:focus{
+    box-shadow: 0 0 10px #e50914;
+}
+
+/* =========================
+   RESPONSIVE FULL PROJECT
+========================= */
+
+@media (max-width: 768px){
+
+    *{
+        box-sizing:border-box;
+    }
+
+    body{
+        overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+        padding:15px;
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .logo{
+        font-size:30px;
+    }
+
+    nav ul{
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    nav ul li a{
+        font-size:15px;
+    }
+
+    .buttons,
+    .user-info{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .signin,
+    .signup,
+    .balance-btn,
+    .logout-btn{
+        padding:10px 15px;
+        font-size:14px;
+    }
+
+    /* HERO */
+
+    .hero{
+        padding:20px;
+        min-height:100vh;
+    }
+
+    .content h1{
+        font-size:42px;
+    }
+
+    .content p{
+        font-size:17px;
+        line-height:1.6;
+    }
+
+    .content button{
+        width:100%;
+        max-width:300px;
+        font-size:17px;
+        padding:14px;
+    }
+
+    /* AUTH */
+
+    .auth-page{
+        padding:20px;
+    }
+
+    .auth-box{
+        width:100%;
+        max-width:400px;
+        padding:25px;
+    }
+
+    .auth-box h2{
+        font-size:28px;
+    }
+
+    /* SEARCH */
+
+    #searchInput{
+        width:90%;
+        margin-top:180px;
+        font-size:15px;
+    }
+
+    /* FILTERS */
+
+    .filter-buttons{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:8px;
+        margin:15px;
+    }
+
+    .filter-buttons button{
+        padding:10px 15px;
+        font-size:14px;
+        margin:0;
+    }
+
+    /* MOVIES */
+
+    .movies{
+        padding:15px;
+    }
+
+    .movie-list{
+        grid-template-columns:repeat(2,1fr);
+        gap:15px;
+    }
+
+    .movie-card img{
+        height:220px;
+    }
+
+    .movie-info h3{
+        font-size:14px;
+    }
+
+    /* MODALS */
+
+    .modal-content{
+        width:95%;
+        padding:25px 20px;
+    }
+
+    #modalBalance{
+        font-size:38px;
+    }
+
+    .gift-section input{
+        font-size:14px;
+    }
+
+    .modal-content button{
+        font-size:15px;
+    }
+
+    /* FOOTER */
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:30px 20px;
+    }
+
+    .footer-box{
+        margin-bottom:15px;
+    }
+
+    .footer-bottom{
+        font-size:13px;
+        padding:15px;
+    }
+
+}
+
+
+</style>
+</head>
+<body>
+
+   <!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">CineWave</div>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="#">Series</a></li>
+        <li><a href="#">Trending</a></li>
+    </ul>
+
+    <div class="buttons" id="navButtons"></div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+
+    <div class="content">
+        <h1>Unlimited Movies,<br>TV Shows & More</h1>
+
+        <p>
+            Watch the latest movies and exclusive series anytime, anywhere.
+        </p>
+
+        <button onclick="startWatching()">
+            Start Watching
+        </button>
+    </div>
+
+</section>
+
+<!-- AUTH -->
+
+<div class="auth-page" id="authPage">
+
+    <div class="auth-box">
+
+        <h2 id="authTitle">Sign In</h2>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="email" id="email"
+        placeholder="Email">
+
+        <input type="password"
+        id="password"
+        placeholder="Password">
+
+        <button id="authButton">
+            Sign In
+        </button>
+
+        <p id="switchText">
+            Don't have an account?
+            <span onclick="switchMode()">
+                Sign Up
+            </span>
+        </p>
+
+    </div>
+
+</div>
+
+<input type="text" id="searchInput" placeholder="Search movies..." onkeyup="searchMovies()">
+
+<div class="filter-buttons">
+    <button onclick="filterMovies('all')">All</button>
+    <button onclick="filterMovies('action')">Action</button>
+    <button onclick="filterMovies('horror')">Horror</button>
+    <button onclick="filterMovies('comedy')">Comedy</button>
+    <button onclick="filterMovies('animation')">Animation</button>
+    <button onclick="filterMovies('drama')">Drama</button>
+    <button onclick="filterMovies('scifi')">Sci-Fi</button>
+</div>
+
+
+<section class="movies">
+
+<div class="movie-list" id="movieList">
+
+<!-- ACTION MOVIES -->
+
+<div class="movie-card" data-category="action" onclick="openMovie('The Dark Knight','Batman action movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+<div class="movie-info">
+<h3>The Dark Knight</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('The Batman','DC superhero action','#')">
+<img src="https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg">
+<div class="movie-info">
+<h3>The Batman</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('John Wick','Action thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg">
+<div class="movie-info">
+<h3>John Wick</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Fast X','Fast and Furious action','#')">
+<img src="https://image.tmdb.org/t/p/w500/fiVW06jE7z9YnO4trhaMEdclSiC.jpg">
+<div class="movie-info">
+<h3>Fast X</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Black Panther','Marvel superhero movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/uxzzxijgPIY7slzFvMotPv8wjKA.jpg">
+<div class="movie-info">
+<h3>Black Panther</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Avengers Endgame','Marvel epic finale','#')">
+<img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg">
+<div class="movie-info">
+<h3>Avengers Endgame</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Spider-Man No Way Home','Marvel adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg">
+<div class="movie-info">
+<h3>Spider-Man: No Way Home</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Doctor Strange','Marvel magic adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/uGBVj3bEbCoZbDjjl9wTxcygko1.jpg">
+<div class="movie-info">
+<h3>Doctor Strange</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Top Gun Maverick','Aviation action','#')">
+<img src="https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg">
+<div class="movie-info">
+<h3>Top Gun: Maverick</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Mad Max Fury Road','Post-apocalyptic action','#')">
+<img src="https://image.tmdb.org/t/p/w500/hA2ple9q4qnwxp3hKVNhroipsir.jpg">
+<div class="movie-info">
+<h3>Mad Max: Fury Road</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Gladiator','Historical epic','#')">
+<img src="https://image.tmdb.org/t/p/w500/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg">
+<div class="movie-info">
+<h3>Gladiator</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Braveheart','Historical action','#')">
+<img src="https://image.tmdb.org/t/p/w500/or1gBugydmjToAEq7OZY0owwFk.jpg">
+<div class="movie-info">
+<h3>Braveheart</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Deadpool','Comedy action superhero','#')">
+<img src="https://image.tmdb.org/t/p/w500/inVq3FRqcYIRl2la8iZikYYxFNR.jpg">
+<div class="movie-info">
+<h3>Deadpool</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Mission Impossible Fallout','Spy action thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/AkJQpZp9WoNdj7pLYSj1L0RcMMN.jpg">
+<div class="movie-info">
+<h3>Mission: Impossible Fallout</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Extraction','Military rescue action','#')">
+<img src="https://image.tmdb.org/t/p/w500/nygOUcBKPHFTbxsYRFZVePqgPK6.jpg">
+<div class="movie-info">
+<h3>Extraction</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Nobody','Action crime thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/oBgWY00bEFeZ9N25wWVyuQddbAo.jpg">
+<div class="movie-info">
+<h3>Nobody</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('The Equalizer','Vigilante action thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/9u4yW7yPA0BQ2pv9XwiNzItwvp8.jpg">
+<div class="movie-info">
+<h3>The Equalizer</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="action" onclick="openMovie('Bullet Train','Action comedy thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/tVxDe01Zy3kZqaZRNiXFGDICdZk.jpg">
+<div class="movie-info">
+<h3>Bullet Train</h3>
+</div>
+</div>
+
+<!-- HORROR MOVIES -->
+
+<div class="movie-card" data-category="horror" onclick="openMovie('The Conjuring','Supernatural horror movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg">
+<div class="movie-info">
+<h3>The Conjuring</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Annabelle','Haunted doll horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/yAgC4b4d0M4jyJdA4M0nM7mP2hM.jpg">
+<div class="movie-info">
+<h3>Annabelle</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('The Nun','Demonic horror movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/sFC1ElvoKGdHJIWRpNB3xWJ9lJA.jpg">
+<div class="movie-info">
+<h3>The Nun</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Insidious','Paranormal horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/fM9JjYYRc7c6m3b2ZP1TPO8dX5b.jpg">
+<div class="movie-info">
+<h3>Insidious</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('IT','Evil clown horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg">
+<div class="movie-info">
+<h3>IT</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('IT Chapter Two','Horror sequel','#')">
+<img src="https://image.tmdb.org/t/p/w500/zfE0R94v1E8cuKAerbskfD3VfUt.jpg">
+<div class="movie-info">
+<h3>IT Chapter Two</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('The Ring','Psychological horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/1H1y9ZiqNFaLgQiRDDZLA55PviW.jpg">
+<div class="movie-info">
+<h3>The Ring</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Smile','Psychological horror thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/aPqcQwu4VGEewPhagWNncDbJ9Xp.jpg">
+<div class="movie-info">
+<h3>Smile</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Sinister','Supernatural horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/nzx10scaZ1M4upCNuqXoI6j2d1.jpg">
+<div class="movie-info">
+<h3>Sinister</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Scream','Slasher horror movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/1m3W6cpgwuIyjtg5nSnPx7yFkXW.jpg">
+<div class="movie-info">
+<h3>Scream</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Halloween','Classic slasher horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/otU1Y4gJp7M5VjM1xZr9wz7JwL.jpg">
+<div class="movie-info">
+<h3>Halloween</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('The Exorcist','Classic horror movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/4ucLGcXVVSVnsfkGtbLY4XAius8.jpg">
+<div class="movie-info">
+<h3>The Exorcist</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('A Quiet Place','Survival horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg">
+<div class="movie-info">
+<h3>A Quiet Place</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('Hereditary','Psychological horror drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/p9fmuz2Oj3HtEJEqbIwkFGUhVXD.jpg">
+<div class="movie-info">
+<h3>Hereditary</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="horror" onclick="openMovie('The Babadook','Psychological horror','#')">
+<img src="https://image.tmdb.org/t/p/w500/4Iu5f2NVVj9P8M8S1J9R9e7N6OQ.jpg">
+<div class="movie-info">
+<h3>The Babadook</h3>
+</div>
+</div>
+
+<!-- COMEDY MOVIES -->
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('The Hangover','Comedy movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/uluhlXubGu1VxU63X9VHCLWDAYP.jpg">
+<div class="movie-info">
+<h3>The Hangover</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Superbad','Teen comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/ek8e8txUyUwd2BNqj6lFEerJfbq.jpg">
+<div class="movie-info">
+<h3>Superbad</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Were the Millers','Comedy adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/yNJreiRjMELprqQ4e7Kk6J4m28M.jpg">
+<div class="movie-info">
+<h3>We're the Millers</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Central Intelligence','Action comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/r4Lm1XKP0VsTgHX4LG4syAwYA2I.jpg">
+<div class="movie-info">
+<h3>Central Intelligence</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Free Guy','Comedy adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/xmbU4JTUm8rsdtn7Y3Fcm30GpeT.jpg">
+<div class="movie-info">
+<h3>Free Guy</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Ted','Comedy movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/osJNr64CNyGhCzdlg6oHtB4z8E.jpg">
+<div class="movie-info">
+<h3>Ted</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Ted 2','Comedy sequel','#')">
+<img src="https://image.tmdb.org/t/p/w500/A7HtCxFe7Ms8H7e7o2zawppbuDT.jpg">
+<div class="movie-info">
+<h3>Ted 2</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Jumanji Welcome to the Jungle','Adventure comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/bXrZ5iHBEjH7WMidbUDQ0U2xbmr.jpg">
+<div class="movie-info">
+<h3>Jumanji</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Home Alone','Christmas comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/9wSbe4CwObACCQvaUVhWQyLR5Vz.jpg">
+<div class="movie-info">
+<h3>Home Alone</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Johnny English','Spy comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/9fC0R8l2m5L6uQmT0f9R4W4Jr8N.jpg">
+<div class="movie-info">
+<h3>Johnny English</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Grown Ups','Family comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/t6YDKMst7A8P2H1lN5f0p3j5JcL.jpg">
+<div class="movie-info">
+<h3>Grown Ups</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Night at the Museum','Fantasy comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/pDsAAYf6Zn0yiAGJ6lYGs6hoZ4E.jpg">
+<div class="movie-info">
+<h3>Night at the Museum</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('The Wolf of Wall Street','Biography comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/34m2tygAYBGqA9MXKhRDtzYd4MR.jpg">
+<div class="movie-info">
+<h3>The Wolf of Wall Street</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Deadpool','Comedy action superhero','#')">
+<img src="https://image.tmdb.org/t/p/w500/inVq3FRqcYIRl2la8iZikYYxFNR.jpg">
+<div class="movie-info">
+<h3>Deadpool</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="comedy" onclick="openMovie('Mr Beans Holiday','Comedy adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/8jP2qjYv7u4gJ3sW4zL5eP8F3Xn.jpg">
+<div class="movie-info">
+<h3>Mr. Bean's Holiday</h3>
+</div>
+</div>
+
+<!-- ANIMATION MOVIES -->
+
+<div class="movie-card" data-category="animation" onclick="openMovie('The Lion King','Animated classic','#')">
+<img src="https://image.tmdb.org/t/p/w500/2bXbqYdUdNVa8VIWXVfclP2ICtT.jpg">
+<div class="movie-info">
+<h3>The Lion King</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Frozen','Disney animation','#')">
+<img src="https://image.tmdb.org/t/p/w500/kgwjIb2JDHRhNk13lmSxiClFjVk.jpg">
+<div class="movie-info">
+<h3>Frozen</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Frozen II','Disney animation sequel','#')">
+<img src="https://image.tmdb.org/t/p/w500/mINJaa34MtknCYl5AjtNJzWj8cD.jpg">
+<div class="movie-info">
+<h3>Frozen II</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Minions','Animated comedy','#')">
+<img src="https://image.tmdb.org/t/p/w500/dr02BdCNAUPVU07aOodwPYv6HCf.jpg">
+<div class="movie-info">
+<h3>Minions</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Despicable Me','Animated comedy adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/4zHJhBSY4kNZXfhTlmy2TzXD51M.jpg">
+<div class="movie-info">
+<h3>Despicable Me</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Toy Story','Pixar classic','#')">
+<img src="https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg">
+<div class="movie-info">
+<h3>Toy Story</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Toy Story 4','Pixar adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/w9kR8qbmQ01HwnvK4alvnQ2ca0L.jpg">
+<div class="movie-info">
+<h3>Toy Story 4</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Finding Nemo','Ocean adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg">
+<div class="movie-info">
+<h3>Finding Nemo</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Finding Dory','Ocean adventure sequel','#')">
+<img src="https://image.tmdb.org/t/p/w500/3UVe8NL1E2ZdUZ9EDlKGJY5UzE.jpg">
+<div class="movie-info">
+<h3>Finding Dory</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Coco','Music and family adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg">
+<div class="movie-info">
+<h3>Coco</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Encanto','Disney family animation','#')">
+<img src="https://image.tmdb.org/t/p/w500/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg">
+<div class="movie-info">
+<h3>Encanto</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Moana','Ocean adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/4JeeleZ0W2R3K8L6xY0FfP4v6P7.jpg">
+<div class="movie-info">
+<h3>Moana</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Shrek','Fantasy comedy animation','#')">
+<img src="https://image.tmdb.org/t/p/w500/iB64vpL3dIObOtMZgX3RqdVdQDc.jpg">
+<div class="movie-info">
+<h3>Shrek</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Kung Fu Panda','Animated martial arts adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/wWt4JYXTg5Wr3xBW2phBrMKgp3x.jpg">
+<div class="movie-info">
+<h3>Kung Fu Panda</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Cars','Pixar racing adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/qa6HCwP4Z15l3hpsASz3auugEW6.jpg">
+<div class="movie-info">
+<h3>Cars</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Ratatouille','Cooking adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg">
+<div class="movie-info">
+<h3>Ratatouille</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="animation" onclick="openMovie('Inside Out','Pixar emotional adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/2H1TmgdfNtsKlU9jKdeNyYL5y8T.jpg">
+<div class="movie-info">
+<h3>Inside Out</h3>
+</div>
+</div>
+
+<!-- DRAMA MOVIES -->
+
+<div class="movie-card" data-category="drama" onclick="openMovie('The Shawshank Redemption','Prison drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg">
+<div class="movie-info">
+<h3>The Shawshank Redemption</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Forrest Gump','Life journey drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg">
+<div class="movie-info">
+<h3>Forrest Gump</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('The Godfather','Mafia crime drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg">
+<div class="movie-info">
+<h3>The Godfather</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Pulp Fiction','Crime drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg">
+<div class="movie-info">
+<h3>Pulp Fiction</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Fight Club','Psychological drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg">
+<div class="movie-info">
+<h3>Fight Club</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('The Green Mile','Fantasy drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/velWPhVMQeQKcxggNEU8YmIo52R.jpg">
+<div class="movie-info">
+<h3>The Green Mile</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Saving Private Ryan','War drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/uqx37cS8cpHg8U35f9U5IBlrCV3.jpg">
+<div class="movie-info">
+<h3>Saving Private Ryan</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('The Prestige','Mystery drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/5MXyQfz8xUP3dIFPTubhTsbFY6N.jpg">
+<div class="movie-info">
+<h3>The Prestige</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Whiplash','Music drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg">
+<div class="movie-info">
+<h3>Whiplash</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Parasite','Thriller drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg">
+<div class="movie-info">
+<h3>Parasite</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Oppenheimer','Biography drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg">
+<div class="movie-info">
+<h3>Oppenheimer</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Titanic','Romantic drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg">
+<div class="movie-info">
+<h3>Titanic</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Joker','Psychological drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg">
+<div class="movie-info">
+<h3>Joker</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('The Revenant','Adventure drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/oXUWEc5i3wYyFnL1Ycu8ppxxPvs.jpg">
+<div class="movie-info">
+<h3>The Revenant</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('1917','War drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/iZf0KyrE25z1sage4SYFLCCrMi9.jpg">
+<div class="movie-info">
+<h3>1917</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('Schindlers List','Historical drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg">
+<div class="movie-info">
+<h3>Schindler's List</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('A Beautiful Mind','Biography drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/zwzWCmH72OSC9NA0ipoqw5Zjya8.jpg">
+<div class="movie-info">
+<h3>A Beautiful Mind</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="drama" onclick="openMovie('The Pursuit of Happyness','Inspirational drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/lBYOKAMcxIvuk9s9hMuecB9dPBV.jpg">
+<div class="movie-info">
+<h3>The Pursuit of Happyness</h3>
+</div>
+</div>
+
+<!-- SCI-FI MOVIES -->
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('The Matrix','Sci-Fi classic movie','#')">
+<img src="https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg">
+<div class="movie-info">
+<h3>The Matrix</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Inception','Mind-bending sci-fi thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg">
+<div class="movie-info">
+<h3>Inception</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Interstellar','Epic space adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg">
+<div class="movie-info">
+<h3>Interstellar</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Avatar','Pandora adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/kyeqWdyUXW608qlYkRqosgbbJyK.jpg">
+<div class="movie-info">
+<h3>Avatar</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Dune','Sci-Fi adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg">
+<div class="movie-info">
+<h3>Dune</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Dune Part Two','Sci-Fi sequel','#')">
+<img src="https://image.tmdb.org/t/p/w500/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg">
+<div class="movie-info">
+<h3>Dune: Part Two</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Blade Runner 2049','Future sci-fi thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg">
+<div class="movie-info">
+<h3>Blade Runner 2049</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('The Martian','Space survival story','#')">
+<img src="https://image.tmdb.org/t/p/w500/5aGhaIHYuQbqlHWvWYqMCnj40y2.jpg">
+<div class="movie-info">
+<h3>The Martian</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Gravity','Space survival thriller','#')">
+<img src="https://image.tmdb.org/t/p/w500/kZ2nZw8D681aphje8NJi8EfbL1U.jpg">
+<div class="movie-info">
+<h3>Gravity</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Arrival','Alien contact drama','#')">
+<img src="https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg">
+<div class="movie-info">
+<h3>Arrival</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Edge of Tomorrow','Time loop action','#')">
+<img src="https://image.tmdb.org/t/p/w500/uUHvlkLavotfGsNtosDy8ShsIYF.jpg">
+<div class="movie-info">
+<h3>Edge of Tomorrow</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Ready Player One','Virtual reality adventure','#')">
+<img src="https://image.tmdb.org/t/p/w500/pU1ULUq8D3iRxl1fdX2lZIzdHuI.jpg">
+<div class="movie-info">
+<h3>Ready Player One</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Oblivion','Future sci-fi action','#')">
+<img src="https://image.tmdb.org/t/p/w500/eO3r38fwnhb58M1YgcjQBd3VNcp.jpg">
+<div class="movie-info">
+<h3>Oblivion</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Elysium','Future dystopian world','#')">
+<img src="https://image.tmdb.org/t/p/w500/tHkjoAxmRgxqtJreVRWHtn6iE8K.jpg">
+<div class="movie-info">
+<h3>Elysium</h3>
+</div>
+</div>
+
+<div class="movie-card" data-category="scifi" onclick="openMovie('Star Wars The Force Awakens','Space opera','#')">
+<img src="https://image.tmdb.org/t/p/w500/wqnLdwVXoBjKibFRR5U3y0aDUhs.jpg">
+<div class="movie-info">
+<h3>Star Wars: The Force Awakens</h3>
+</div>
+</div>
+
+</section>
+
+<div class="modal" id="movieModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeMovie()">&times;</span>
+        <h2 id="movieTitle"></h2>
+        <p id="movieDescription"></p>
+        <a href="#" id="watchBtn" class="watch-btn">▶ Watch Now</a>
+    </div>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="accountModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeModal()">×</span>
+
+<h2>💰 My Account</h2>
+
+<h3 id="modalUsername"></h3>
+
+<h1 id="modalBalance">0.00 €</h1>
+
+<p>Your current balance</p>
+
+<button onclick="payWithCard()">
+💳 Add Balance
+</button>
+
+<div class="gift-section">
+
+<h3>🎁 Gift Code</h3>
+
+<input
+type="text"
+id="giftCodeInput"
+placeholder="Enter Gift Code"
+maxlength="12">
+
+<button onclick="redeemGiftCode()">
+Redeem Code
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="modal" id="movieModal">
+
+<div class="modal-content">
+
+<span class="close" onclick="closeMovie()">×</span>
+
+<h2 id="movieTitle"></h2>
+
+<p id="movieDescription"
+style="margin:20px 0;line-height:1.7;"></p>
+
+<a id="watchMovieBtn"
+href="#"
+target="_blank">
+
+<button>
+▶ Watch Now
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h2>CineWave</h2>
+            <p>
+                Unlimited Movies, TV Shows & More.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Navigation</h3>
+
+            <a href="burak.html">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="#">Series</a>
+            <a href="#">Trending</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Categories</h3>
+
+            <a href="#">Action</a>
+            <a href="#">Comedy</a>
+            <a href="#">Horror</a>
+            <a href="#">Drama</a>
+        </div>
+
+        <div class="footer-box">
+            <h3>Languages</h3>
+
+            <a href="#">🇦🇱 Shqip</a>
+            <a href="#">🇬🇧 English</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CineWave - All Rights Reserved
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================
+   STORAGE
+========================= */
+
+let currentUser = null;
+
+const usersKey = "cinewave_users";
+
+let users =
+JSON.parse(localStorage.getItem(usersKey)) || [];
+
+/* =========================
+   GIFT CODES
+========================= */
+
+const validGiftCodes = {
+
+    "CINE100":10,
+    "WELCOME50":5,
+    "BURAK2026":25,
+    "FREEMOVIE":8,
+    "VIP2026":50
+
+};
+
+/* =========================
+   LOAD USER
+========================= */
+
+function loadUser(){
+
+    const savedUser =
+    localStorage.getItem("cinewave_current_user");
+
+    if(savedUser){
+
+        currentUser = JSON.parse(savedUser);
+
+        if(currentUser.balance === undefined){
+            currentUser.balance = 0;
+        }
+
+        if(!currentUser.usedCodes){
+            currentUser.usedCodes = [];
+        }
+    }
+}
+
+/* =========================
+   SAVE USERS
+========================= */
+
+function saveUsers(){
+
+    localStorage.setItem(
+        usersKey,
+        JSON.stringify(users)
+    );
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+function updateNavbar(){
+
+    const navButtons =
+    document.getElementById("navButtons");
+
+    if(currentUser){
+
+        navButtons.innerHTML = `
+
+        <div class="user-info">
+
+        <span>
+        Welcome,
+        <strong>${currentUser.username}</strong>
+        </span>
+
+        <button class="balance-btn"
+        onclick="showAccountModal()">
+
+        💰 ${currentUser.balance.toFixed(2)} €
+
+        </button>
+
+        <button class="logout-btn"
+        onclick="logout()">
+
+        Logout
+
+        </button>
+
+        </div>
+        `;
+
+    }else{
+
+        navButtons.innerHTML = `
+
+        <button class="signin"
+        onclick="showAuth(true)">
+        Sign In
+        </button>
+
+        <button class="signup"
+        onclick="showAuth(false)">
+        Sign Up
+        </button>
+
+        `;
+    }
+}
+
+/* =========================
+   AUTH
+========================= */
+
+let isSignInMode = true;
+
+function showAuth(signIn){
+
+    isSignInMode = signIn;
+
+    document.getElementById("hero")
+    .style.display = "none";
+
+    document.getElementById("authPage")
+    .style.display = "flex";
+
+    document.getElementById("authTitle")
+    .textContent =
+    signIn ? "Sign In" : "Sign Up";
+
+    document.getElementById("authButton")
+    .textContent =
+    signIn ? "Sign In" : "Create Account";
+
+    document.getElementById("switchText")
+    .innerHTML = signIn
+
+    ? `Don't have an account?
+       <span onclick="switchMode()">
+       Sign Up
+       </span>`
+
+    : `Already have an account?
+       <span onclick="switchMode()">
+       Sign In
+       </span>`;
+}
+
+function switchMode(){
+
+    showAuth(!isSignInMode);
+}
+
+/* =========================
+   LOGIN / REGISTER
+========================= */
+
+document
+.getElementById("authButton")
+.addEventListener("click", function(){
+
+    const username =
+    document.getElementById("username")
+    .value.trim();
+
+    const email =
+    document.getElementById("email")
+    .value.trim();
+
+    const password =
+    document.getElementById("password")
+    .value.trim();
+
+    if(!username || !password){
+
+        alert("Fill all fields!");
+        return;
+    }
+
+    if(isSignInMode){
+
+        const user = users.find(u =>
+
+            (
+                u.username.toLowerCase()
+                === username.toLowerCase()
+
+                ||
+
+                u.email.toLowerCase()
+                === username.toLowerCase()
+            )
+
+            &&
+
+            u.password === password
+        );
+
+        if(user){
+
+            currentUser = user;
+
+            localStorage.setItem(
+                "cinewave_current_user",
+                JSON.stringify(user)
+            );
+
+            updateNavbar();
+
+            document.getElementById("authPage")
+            .style.display = "none";
+
+            document.getElementById("hero")
+            .style.display = "flex";
+
+            alert("Welcome back!");
+
+        }else{
+
+            alert("Wrong credentials!");
+        }
+
+    }else{
+
+        if(!email){
+
+            alert("Email required!");
+            return;
+        }
+
+        const exists = users.some(u =>
+
+            u.username.toLowerCase()
+            === username.toLowerCase()
+
+            ||
+
+            u.email.toLowerCase()
+            === email.toLowerCase()
+        );
+
+        if(exists){
+
+            alert("User already exists!");
+            return;
+        }
+
+        const newUser = {
+
+            username:username,
+            email:email,
+            password:password,
+            balance:0,
+            usedCodes:[]
+
+        };
+
+        users.push(newUser);
+
+        saveUsers();
+
+        currentUser = newUser;
+
+        localStorage.setItem(
+            "cinewave_current_user",
+            JSON.stringify(newUser)
+        );
+
+        updateNavbar();
+
+        document.getElementById("authPage")
+        .style.display = "none";
+
+        document.getElementById("hero")
+        .style.display = "flex";
+
+        alert("Account created!");
+    }
+
+});
+
+/* =========================
+   START WATCHING
+========================= */
+
+function startWatching(){
+
+    if(currentUser){
+
+        alert(
+            "Enjoy your movie 🎬"
+        );
+
+    }else{
+
+        alert(
+            "Please Sign In first!"
+        );
+    }
+}
+
+/* =========================
+   MODAL
+========================= */
+
+function showAccountModal(){
+
+    if(!currentUser) return;
+
+    document.getElementById("modalUsername")
+    .textContent = currentUser.username;
+
+    document.getElementById("modalBalance")
+    .textContent =
+    currentUser.balance.toFixed(2) + " €";
+
+    document.getElementById("accountModal")
+    .style.display = "flex";
+}
+
+function closeModal(){
+
+    document.getElementById("accountModal")
+    .style.display = "none";
+}
+
+/* =========================
+   GIFT CODE
+========================= */
+
+function redeemGiftCode(){
+
+    const code =
+    document.getElementById("giftCodeInput")
+    .value
+    .trim()
+    .toUpperCase();
+
+    if(!code){
+
+        alert("Enter code!");
+        return;
+    }
+
+    if(currentUser.usedCodes.includes(code)){
+
+        alert("Code already used!");
+        return;
+    }
+
+    if(validGiftCodes[code]){
+
+        const amount =
+        validGiftCodes[code];
+
+        currentUser.balance += amount;
+
+        currentUser.usedCodes.push(code);
+
+        const index =
+        users.findIndex(
+            u => u.username === currentUser.username
+        );
+
+        users[index] = currentUser;
+
+        saveUsers();
+
+        localStorage.setItem(
+            "cinewave_current_user",
+            JSON.stringify(currentUser)
+        );
+
+        document.getElementById("giftCodeInput")
+        .value = "";
+
+        updateNavbar();
+
+        showAccountModal();
+
+        alert(
+            "Success! +" + amount + " €"
+        );
+
+    }else{
+
+        alert("Invalid gift code!");
+    }
+}
+
+/* =========================
+   PAYMENT
+========================= */
+
+function payWithCard(){
+
+    let amount = prompt(
+        "How much money?",
+        "10"
+    );
+
+    amount = parseFloat(amount);
+
+    if(isNaN(amount) || amount <= 0){
+
+        alert("Invalid amount!");
+        return;
+    }
+
+    currentUser.balance += amount;
+
+    const index =
+    users.findIndex(
+        u => u.username === currentUser.username
+    );
+
+    users[index] = currentUser;
+
+    saveUsers();
+
+    localStorage.setItem(
+        "cinewave_current_user",
+        JSON.stringify(currentUser)
+    );
+
+    updateNavbar();
+
+    showAccountModal();
+
+    alert(
+        "Balance added successfully!"
+    );
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+    const confirmLogout =
+    confirm("Logout?");
+
+    if(confirmLogout){
+
+        currentUser = null;
+
+        localStorage.removeItem(
+            "cinewave_current_user"
+        );
+
+        updateNavbar();
+
+        closeModal();
+    }
+}
+
+/* =========================
+   INIT
+========================= */
+
+loadUser();
+updateNavbar();
+
+
+
+function startWatching(){
+
+    if(!currentUser){
+
+        alert("Please Sign In first!");
+        return;
+    }
+
+    const moviePrice = 5;
+
+    if(currentUser.balance < moviePrice){
+
+        alert(
+        "You need 5€ balance to watch this movie."
+        );
+
+        return;
+    }
+
+    currentUser.balance -= moviePrice;
+
+    const index =
+    users.findIndex(
+        u => u.username === currentUser.username
+    );
+
+    users[index] = currentUser;
+
+    saveUsers();
+
+    localStorage.setItem(
+        "cinewave_current_user",
+        JSON.stringify(currentUser)
+    );
+
+    updateNavbar();
+
+    alert(
+        "Payment successful! Enjoy your movie 🎬"
+    );
+
+    // Këtu hapet filmi
+    window.location.href = "movie.html";
+}
+
+
+function openMovie(title, description, link){
+
+document.getElementById("movieTitle").innerText = title;
+
+document.getElementById("movieDescription").innerText = description;
+
+document.getElementById("watchMovieBtn").href = link;
+
+document.getElementById("movieModal").style.display = "flex";
+
+}
+
+function closeMovie(){
+
+document.getElementById("movieModal").style.display = "none";
+
+}
+
+function scrollMovies(direction){
+
+    const container =
+    document.getElementById("movieList");
+
+    const scrollAmount = 300;
+
+    container.scrollBy({
+        left: direction * scrollAmount,
+        behavior: "smooth"
+    });
+
+}
+
+
+
+
+function filterMovies(category){
+
+    let movies = document.querySelectorAll('.movie-card');
+
+    movies.forEach(movie => {
+
+        if(category === 'all'){
+            movie.style.display = 'block';
+        }
+        else{
+            if(movie.dataset.category === category){
+                movie.style.display = 'block';
+            }
+            else{
+                movie.style.display = 'none';
+            }
+        }
+
+    });
+
+}
+
+function searchMovies() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let movies = document.querySelectorAll(".movie-card");
+
+    movies.forEach(movie => {
+        let title = movie.querySelector("h3").textContent.toLowerCase();
+
+        if(title.includes(input)){
+            movie.style.display = "block";
+        }else{
+            movie.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
