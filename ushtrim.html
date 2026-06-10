@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineWave</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:black;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+    width:100%;
+    padding:20px 80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:100;
+    background: rgba(0,0,0,0.9);
+}
+
+.logo{
+    color:red;
+    font-size:38px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:red;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.signin, .signup{
+    padding:10px 22px;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.signin{
+    background:transparent;
+    border:1px solid white;
+    color:white;
+}
+
+.signup{
+    background:red;
+    color:white;
+}
+
+.signin:hover{ background:white; color:black; }
+.signup:hover{ background:darkred; }
+
+/* User Profile */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.logout-btn {
+    padding: 8px 18px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.logout-btn:hover { background: red; }
+
+/* HERO */
+.hero{
+    width:100%;
+    height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)),
+                url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.content h1{
+    font-size:75px;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.content p{
+    font-size:22px;
+    color:#ddd;
+    margin-bottom:35px;
+}
+
+.content button{
+    padding:16px 40px;
+    font-size:19px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* AUTH PAGE */
+.auth-page{
+    width:100%;
+    height:100vh;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.9)),
+                url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1974&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-box{
+    width:350px;
+    padding:40px;
+    background:rgba(0,0,0,0.92);
+    border-radius:15px;
+    box-shadow:0 0 25px rgba(255,0,0,0.3);
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.auth-box h2{
+    text-align:center;
+    color:red;
+    font-size:35px;
+}
+
+.auth-box input{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.auth-box button{
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+}
+
+/* MOVIES SECTION */
+.movies{
+    padding:100px 50px 60px;
+    background:#111;
+}
+
+.movies h2{
+    margin-bottom:30px;
+    font-size:42px;
+    text-align:center;
+}
+
+.movie-list{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.movie-card{
+    width:260px;
+    background:#1b1b1b;
+    border-radius:12px;
+    overflow:hidden;
+    transition:0.4s;
+    cursor:pointer;
+    position:relative;
+}
+
+.movie-card:hover{
+    transform:scale(1.08);
+    box-shadow:0 10px 30px rgba(255,0,0,0.3);
+}
+
+.movie-card img{
+    width:100%;
+    height:380px;
+    object-fit:cover;
+}
+
+.views{
+    position:absolute;
+    top:12px;
+    right:12px;
+    background:rgba(0,0,0,0.75);
+    color:#fff;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.movie-info{
+    padding:15px;
+}
+
+.movie-info h3{
+    margin-bottom:8px;
+    font-size:20px;
+}
+
+.movie-info p{
+    color:#ccc;
+    font-size:14px;
+    line-height:1.4;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    nav{ padding:20px; flex-direction:column; gap:20px; }
+    .content h1{ font-size:50px; }
+    .movie-card{ width:220px; }
+}
+
+button:hover {
+  transform: translateY(-8px);
+  background: #1f1f1f;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* ================= MAIN CONTAINER ================= */
+.reasons-container {
+    max-width: 1400px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* Title */
+.reasons-container h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 50px;
+    color: white;
+}
+
+/* Grid */
+.cards-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(4, 1fr);   /* 4 in one line on big screens */
+}
+
+/* Card Style */
+.card {
+    background: #1f1f1f;
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 380px;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    background: #2f2f2f;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card svg {
+    width: 85px;
+    height: 85px;
+    margin-bottom: 24px;
+}
+
+.card h3 {
+    margin: 0 0 14px 0;
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+.card p {
+    opacity: 0.85;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);   /* 2 cards */
+    }
+}
+
+/* Phone - NOT in one line (Stacked vertically) */
+@media (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: 1fr;              /* 1 card per row */
+        gap: 20px;
+    }
+    
+    .card {
+        min-height: auto;
+        padding: 28px 20px;
+    }
+    
+    .reasons-container h2 {
+        font-size: 1.9rem;
+    }
+}
+
+/* Small Phone */
+@media (max-width: 480px) {
+    .reasons-container {
+        padding: 0 15px;
+    }
+    
+    .card {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">CineWave</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">Series</a></li>
+        <li><a href="#">Trending</a></li>
+    </ul>
+    <div class="buttons" id="navButtons"></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="content">
+        <h1>Unlimited Movies,<br>TV Shows & More</h1>
+        <p>Watch the latest movies and exclusive series anytime, anywhere.</p>
+        <button onclick="startWatching()">Start Watching</button>
+    </div>
+</section>
+
+<!-- AUTH PAGE -->
+<div class="auth-page" id="authPage">
+    <div class="auth-box">
+        <h2 id="authTitle">Sign In</h2>
+        <input type="text" id="username" placeholder="Username or Email">
+        <input type="email" id="email" placeholder="Email (for Sign Up)">
+        <input type="password" id="password" placeholder="Password">
+        <button id="authButton">Sign In</button>
+        <p id="switchText">Don't have an account? <span onclick="switchMode()">Sign Up</span></p>
+    </div>
+</div>
+
+<!-- TOP 5 MOST VIEWED MOVIES -->
+<section class="movies">
+    <h2>🔥 Top 5 Most Viewed Movies</h2>
+    <div class="movie-list">
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1170&auto=format&fit=crop" alt="Dune">
+            <div class="views">2.8M views</div>
+            <div class="movie-info">
+                <h3>Dune: Part Two</h3>
+                <p>Sci-Fi • Epic Adventure</p>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w600_and_h900_bestv2/i1fGqY8D8z0zQd0zQd0zQd0zQd0.jpg" alt="Oppenheimer">
+            <div class="views">2.1M views</div>
+            <div class="movie-info">
+                <h3>Oppenheimer</h3>
+                <p>Drama • Biography • History</p>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=80&w=1170&auto=format&fit=crop" alt="Deadpool">
+            <div class="views">1.9M views</div>
+            <div class="movie-info">
+                <h3>Deadpool & Wolverine</h3>
+                <p>Action • Comedy</p>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?q=80&w=1170&auto=format&fit=crop" alt="Furiosa">
+            <div class="views">1.6M views</div>
+            <div class="movie-info">
+                <h3>Furiosa: A Mad Max Saga</h3>
+                <p>Action • Post-Apocalyptic</p>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1170&auto=format&fit=crop" alt="Kingdom">
+            <div class="views">1.4M views</div>
+            <div class="movie-info">
+                <h3>Kingdom of the Planet of the Apes</h3>
+                <p>Sci-Fi • Action</p>
+            </div>
+        </div>
+    </div>
+
+<div class="container" style="max-width: 1400px; margin: 60px auto; padding: 0 20px;">
+  
+  <h2 style="text-align: center; font-size: 2.3rem; margin-bottom: 50px; color: white;">More Reasons to Join</h2>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+
+    <!-- Card 1 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <rect x="8" y="13" width="56" height="39" rx="4" fill="#E50914"/>
+        <circle cx="36" cy="53" r="3.5" fill="#fff"/>
+        <path d="M18 62 H54" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Enjoy on your TV</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Watch on Smart TVs, PlayStation, Xbox, Chromecast, Apple TV, and more.</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <circle cx="36" cy="36" r="34" fill="#E50914"/>
+        <circle cx="36" cy="36" r="27" fill="#1f1f1f"/>
+        <path d="M28 28 L36 48 L44 28 Z" fill="#fff"/>
+        <path d="M24 55 H48" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Download your shows to watch offline</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Save your favorites easily and always have something to watch.</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <rect x="10" y="18" width="52" height="33" rx="6" fill="#E50914"/>
+        <circle cx="22" cy="34" r="5" fill="#fff"/>
+        <circle cx="36" cy="34" r="5" fill="#fff"/>
+        <circle cx="50" cy="34" r="5" fill="#fff"/>
+        <rect x="15" y="50" width="42" height="6" rx="2" fill="#fff"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Watch everywhere</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div style="background: #1f1f1f; border-radius: 12px; padding: 30px 20px; text-align: center; transition: all 0.4s; cursor: pointer; min-height: 380px; display: flex; flex-direction: column; align-items: center;">
+      <svg width="85" height="85" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 24px;">
+        <rect x="12" y="14" width="48" height="44" rx="8" fill="#E50914"/>
+        <circle cx="25" cy="32" r="6" fill="#fff"/>
+        <circle cx="47" cy="32" r="6" fill="#fff"/>
+        <path d="M23 47 Q36 56 49 47" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <h3 style="margin: 0 0 14px 0; font-size: 1.4rem;">Create profiles for kids</h3>
+      <p style="opacity: 0.85; line-height: 1.55;">Send kids on adventures with their favorite characters in a space made just for them.</p>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+// ==================== AUTH SYSTEM (Same as before) ====================
+let currentUser = null;
+let isSignInMode = true;
+const usersKey = "cinewave_users";
+let users = JSON.parse(localStorage.getItem(usersKey)) || [];
+
+function loadUser() {
+    const savedUser = localStorage.getItem("cinewave_current_user");
+    if (savedUser) currentUser = JSON.parse(savedUser);
+}
+
+function saveUsers() {
+    localStorage.setItem(usersKey, JSON.stringify(users));
+}
+
+function updateNavbar() {
+    const navButtons = document.getElementById("navButtons");
+    if (currentUser) {
+        navButtons.innerHTML = `
+            <div class="user-info">
+                <span>Welcome, <strong>${currentUser.username}</strong></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        `;
+    } else {
+        navButtons.innerHTML = `
+            <button class="signin" onclick="showAuth(true)">Sign In</button>
+            <button class="signup" onclick="showAuth(false)">Sign Up</button>
+        `;
+    }
+}
+
+function showAuth(signIn) {
+    isSignInMode = signIn;
+    document.getElementById("hero").style.display = "none";
+    document.getElementById("authPage").style.display = "flex";
+    
+    document.getElementById("authTitle").textContent = signIn ? "Sign In" : "Sign Up";
+    document.getElementById("authButton").textContent = signIn ? "Sign In" : "Create Account";
+    
+    const switchText = document.getElementById("switchText");
+    switchText.innerHTML = signIn 
+        ? `Don't have an account? <span onclick="switchMode()">Sign Up</span>`
+        : `Already have an account? <span onclick="switchMode()">Sign In</span>`;
+}
+
+function switchMode() {
+    showAuth(!isSignInMode);
+}
+
+document.getElementById("authButton").addEventListener("click", () => {
+    const usernameInput = document.getElementById("username").value.trim();
+    const emailInput = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!usernameInput || !password) {
+        alert("Please fill all required fields");
+        return;
+    }
+
+    if (isSignInMode) {
+        const user = users.find(u => 
+            (u.username.toLowerCase() === usernameInput.toLowerCase() || 
+             u.email.toLowerCase() === usernameInput.toLowerCase()) && u.password === password
+        );
+        if (user) {
+            currentUser = user;
+            localStorage.setItem("cinewave_current_user", JSON.stringify(user));
+            updateNavbar();
+            document.getElementById("authPage").style.display = "none";
+            document.getElementById("hero").style.display = "flex";
+            alert(`Welcome back, ${user.username}!`);
+        } else {
+            alert("Invalid credentials");
+        }
+    } else {
+        if (!emailInput) return alert("Email is required");
+        if (users.some(u => u.username.toLowerCase() === usernameInput.toLowerCase() || u.email.toLowerCase() === emailInput.toLowerCase())) {
+            return alert("Username or email already exists");
+        }
+
+        const newUser = { username: usernameInput, email: emailInput, password };
+        users.push(newUser);
+        saveUsers();
+
+        currentUser = newUser;
+        localStorage.setItem("cinewave_current_user", JSON.stringify(newUser));
+        updateNavbar();
+        document.getElementById("authPage").style.display = "none";
+        document.getElementById("hero").style.display = "flex";
+        alert(`Account created! Welcome, ${newUser.username}!`);
+    }
+});
+
+function logout() {
+    if (confirm("Log out?")) {
+        currentUser = null;
+        localStorage.removeItem("cinewave_current_user");
+        updateNavbar();
+    }
+}
+
+function startWatching() {
+    alert(currentUser ? `Enjoy your movie, ${currentUser.username}! 🎬` : "Please sign in first!");
+}
+
+// Initialize
+loadUser();
+updateNavbar();
+</script>
+</body>
+</html>
+
+
+
